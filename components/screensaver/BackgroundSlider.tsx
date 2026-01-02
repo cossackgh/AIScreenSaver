@@ -1,7 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Animated, Dimensions, ImageBackground, StyleSheet, View } from 'react-native';
+import { Animated, Dimensions, ImageBackground, Platform, StyleSheet, View } from 'react-native';
 import { imageService } from '../../services/imageService';
 import { BackgroundImage, Settings } from '../../types';
+
+// Определяем, поддерживается ли нативный драйвер
+const USE_NATIVE_DRIVER = Platform.OS !== 'web';
 
 interface BackgroundSliderProps {
   settings: Settings;
@@ -86,12 +89,12 @@ export const BackgroundSlider: React.FC<BackgroundSliderProps> = ({ settings }) 
       Animated.timing(fadeAnim, {
         toValue: 0,
         duration: 1000,
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
       Animated.timing(fadeAnim, {
         toValue: 1,
         duration: 1000,
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
     ]).start();
 
@@ -105,12 +108,12 @@ export const BackgroundSlider: React.FC<BackgroundSliderProps> = ({ settings }) 
       Animated.timing(slideAnim, {
         toValue: -width,
         duration: 1000,
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
       Animated.timing(slideAnim, {
         toValue: 0,
         duration: 0,
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
     ]).start();
 
@@ -124,12 +127,12 @@ export const BackgroundSlider: React.FC<BackgroundSliderProps> = ({ settings }) 
       Animated.timing(scaleAnim, {
         toValue: 1.2,
         duration: 1000,
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
       Animated.timing(scaleAnim, {
         toValue: 1,
         duration: 1000,
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
     ]).start();
 
@@ -143,12 +146,12 @@ export const BackgroundSlider: React.FC<BackgroundSliderProps> = ({ settings }) 
       Animated.timing(flipAnim, {
         toValue: 1,
         duration: 800,
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
       Animated.timing(flipAnim, {
         toValue: 0,
         duration: 800,
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
     ]).start();
 
@@ -243,35 +246,23 @@ export const BackgroundSlider: React.FC<BackgroundSliderProps> = ({ settings }) 
   };
 
   if (loading) {
-    console.log('🖼️ [BackgroundSlider] Показываем загрузку...');
-    return (
-      <View style={styles.defaultBackground}>
-        {/* Черный фон во время загрузки */}
-      </View>
-    );
+    // console.log('🖼️ [BackgroundSlider] Показываем загрузку...');
+    return <View style={styles.defaultBackground} />;
   }
 
   if (images.length === 0) {
-    console.warn('🖼️ [BackgroundSlider] Нет изображений, показываем фон по умолчанию');
-    return (
-      <View style={styles.defaultBackground}>
-        {/* Черный фон по умолчанию */}
-      </View>
-    );
+    // console.warn('🖼️ [BackgroundSlider] Нет изображений, показываем фон по умолчанию');
+    return <View style={styles.defaultBackground} />;
   }
 
   const currentImage = images[currentImageIndex];
-  
+
   if (!currentImage || !currentImage.url) {
-    console.warn('🖼️ [BackgroundSlider] Текущее изображение некорректно:', currentImage);
-    return (
-      <View style={styles.defaultBackground}>
-        {/* Черный фон по умолчанию */}
-      </View>
-    );
+    // console.warn('🖼️ [BackgroundSlider] Текущее изображение некорректно:', currentImage);
+    return <View style={styles.defaultBackground} />;
   }
 
-  console.log('🖼️ [BackgroundSlider] Рендерим изображение:', currentImage.filename, 'URL:', currentImage.url);
+  // console.log('🖼️ [BackgroundSlider] Рендерим изображение:', currentImage.filename, 'URL:', currentImage.url);
 
   return (
     <View style={styles.container}>
@@ -281,12 +272,12 @@ export const BackgroundSlider: React.FC<BackgroundSliderProps> = ({ settings }) 
           style={styles.backgroundImage}
           resizeMode="cover"
           imageStyle={styles.imageStyle}
-          onError={(error) => {
-            console.error('❌ [BackgroundSlider] Ошибка загрузки изображения:', error.nativeEvent?.error);
-            console.error('❌ [BackgroundSlider] Проблемное изображение:', currentImage.url);
+          onError={() => {
+            // console.error('❌ [BackgroundSlider] Ошибка загрузки изображения');
+            // console.error('❌ [BackgroundSlider] Проблемное изображение:', currentImage.url);
           }}
           onLoad={() => {
-            console.log('✅ [BackgroundSlider] Изображение успешно загружено:', currentImage.filename);
+            // console.log('✅ [BackgroundSlider] Изображение успешно загружено:', currentImage.filename);
           }}
         >
           <View style={styles.overlay} />

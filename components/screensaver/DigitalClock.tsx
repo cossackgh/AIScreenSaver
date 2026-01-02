@@ -59,7 +59,7 @@ export const DigitalClock: React.FC<DigitalClockProps> = ({ settings }) => {
           {timeString}
         </Text>
         
-        {settings.showSeconds && seconds && (
+        {settings.showSeconds && seconds ? (
           <Text style={[
             styles.secondsText,
             {
@@ -70,9 +70,9 @@ export const DigitalClock: React.FC<DigitalClockProps> = ({ settings }) => {
           ]}>
             {seconds}
           </Text>
-        )}
-        
-        {ampm && ampm.length > 0 && (
+        ) : null}
+
+        {ampm && ampm.length > 0 ? (
           <Text style={[
             styles.ampmText,
             {
@@ -83,7 +83,7 @@ export const DigitalClock: React.FC<DigitalClockProps> = ({ settings }) => {
           ]}>
             {ampm}
           </Text>
-        )}
+        ) : null}
       </View>
       
       {settings.showDate && (

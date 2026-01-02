@@ -103,20 +103,19 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({ settings }) => {
     );
   }
 
+  // Вычисляем отображаемое местоположение
+  const currentCity = settings.weatherCities?.[settings.currentCityIndex] || settings.weatherLocation || 'auto';
+  const displayLocation = currentCity === 'auto'
+    ? formatLocationName(weatherData.location, settings.language as any)
+    : currentCity;
+
   return (
     <View style={styles.container}>
       {/* Текущая погода */}
       <View style={styles.currentWeather}>
         <View style={styles.weatherHeader}>
           <Text style={styles.locationText}>
-            {(() => {
-              const currentCity = settings.weatherCities?.[settings.currentCityIndex] || settings.weatherLocation || 'auto';
-              if (currentCity === 'auto') {
-                return formatLocationName(weatherData.location, settings.language as any);
-              } else {
-                return currentCity;
-              }
-            })()}
+            {displayLocation || 'Unknown'}
           </Text>
         </View>
         
@@ -157,7 +156,7 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({ settings }) => {
                       {formatTemperature(
                         convertTemperature(day.temp_max || 0, 'celsius', settings.temperatureUnit),
                         settings.temperatureUnit
-                      )}°
+                      )}
                     </Text>
                   </View>
                   <Text style={styles.temperatureSeparator}>/</Text>
@@ -167,7 +166,7 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({ settings }) => {
                       {formatTemperature(
                         convertTemperature(day.temp_night || 0, 'celsius', settings.temperatureUnit),
                         settings.temperatureUnit
-                      )}°
+                      )}
                     </Text>
                   </View>
                 </View>

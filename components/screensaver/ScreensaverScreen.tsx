@@ -54,11 +54,7 @@ export const ScreensaverScreen: React.FC<ScreensaverScreenProps> = ({ onSettings
   const isLandscape = dimensions.width > dimensions.height;
 
   if (loading || !settings) {
-    return (
-      <View style={styles.loadingContainer}>
-        {/* Можно добавить индикатор загрузки */}
-      </View>
-    );
+    return <View style={styles.loadingContainer} />;
   }
 
   return (
@@ -67,17 +63,17 @@ export const ScreensaverScreen: React.FC<ScreensaverScreenProps> = ({ onSettings
       
       {/* Фоновые изображения с эффектами перехода */}
       <BackgroundSlider settings={settings} />
-      
+
       {/* Основной контент */}
       <View style={[
-        styles.contentContainer, 
+        styles.contentContainer,
         isLandscape ? styles.contentLandscape : styles.contentPortrait
       ]}>
         {/* Левая часть - Часы */}
         <View style={styles.clockContainer}>
           <DigitalClock settings={settings} />
         </View>
-        
+
         {/* Правая часть - Погода */}
         <View style={styles.weatherContainer}>
           <WeatherWidget settings={settings} />
